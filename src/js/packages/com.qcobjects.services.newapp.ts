@@ -6,8 +6,6 @@ type StandardResponse = {
   request: XMLHttpRequest;
   service: Service; 
 };
-
-Package("com.qcobjects.services.newapp", [
   class AdminCheckService extends Service {
     
     url = "/admin";
@@ -28,4 +26,7 @@ Package("com.qcobjects.services.newapp", [
     }
 
   }
+
+Package("com.qcobjects.services.newapp", [
+  AdminCheckService
 ]);
