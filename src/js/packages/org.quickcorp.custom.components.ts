@@ -6,7 +6,7 @@ type ComponentServiceData = Component & {
   serviceData:any;
 }
 
-class GitHubGrid extends Component {
+export class GitHubGrid extends Component {
   name = "github-grid";
   tplsource = "inline";
   template = `
@@ -23,7 +23,7 @@ class GitHubGrid extends Component {
   `;
 }
 
-class DeployGrid extends Component {
+export class DeployGrid extends Component {
   name = "deploygrid";
   template = `
   <style>
@@ -46,7 +46,7 @@ class DeployGrid extends Component {
   `;
 }
 
-class AdminCheckComponent extends Component {
+export class AdminCheckComponent extends Component {
   shadowed = true;
   tplsource = "inline";
 
@@ -58,7 +58,7 @@ class AdminCheckComponent extends Component {
 
 }
 
-class AdminSidebarOption extends AdminCheckComponent {
+export class AdminSidebarOption extends AdminCheckComponent {
   name = "admin-sidebar-option";
   template = `
   <style>
@@ -141,7 +141,7 @@ class AdminSidebarOption extends AdminCheckComponent {
   }
 }
 
-class AdminButton extends AdminCheckComponent {
+export class AdminButton extends AdminCheckComponent {
   name = "admin-button";
   template = `
   <style>
@@ -186,9 +186,7 @@ class AdminButton extends AdminCheckComponent {
     }
     return super.done(standardResponse);
   }
-
 }
-
 
 Package("org.quickcorp.custom.components", [
   AdminButton,

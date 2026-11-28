@@ -7,25 +7,27 @@ type StandardResponse = {
   service: Service; 
 };
 
-Package("com.qcobjects.services.newapp", [
-  class AdminCheckService extends Service {
-    
-    url = "/admin";
+export class AdminCheckService extends Service {
+  
+  url = "/admin";
 
-    done (standardResponse:StandardResponse){
-      const hasAdmin = (template:string) => {
-        return (/<base href="\/admin\/" target="_self">/).test(template);
-      };
-      standardResponse.service.template = _DataStringify({
-        hasAdmin: hasAdmin(standardResponse.service.template as unknown as string)
-      });
-    }
-
-    fail (standardResponse:StandardResponse){
-      standardResponse.service.template = _DataStringify({
-        hasAdmin: false
-      });
-    }
-
+  done (standardResponse:StandardResponse){
+    const hasAdmin = (template:string) => {
+      return (/<base href="\/admin\/" target="_self">/).test(template);
+    };
+    standardResponse.service.template = _DataStringify({
+      hasAdmin: hasAdmin(standardResponse.service.template as unknown as string)
+    });
   }
+
+  fail (standardResponse:StandardResponse){
+    standardResponse.service.template = _DataStringify({
+      hasAdmin: false
+    });
+  }
+
+}
+
+Package("com.qcobjects.services.newapp", [
+  AdminCheckService
 ]);

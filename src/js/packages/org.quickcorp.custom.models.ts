@@ -2,16 +2,17 @@
 
 import { Package, VO } from "qcobjects";
 
-Package("org.quickcorp.custom.models", [
+export class ContactVO extends VO {
+  first_name = "";
+  last_name = "";
+  address = "";
+  postalCode = "";
+  city = "";
+  country = "";
+  email = "";
+  phone = "";
+}
 
-  class ContactVO extends VO {
-    first_name = "";
-    last_name = "";
-    address = "";
-    postalCode = "";
-    city = "";
-    country = "";
-    email = "";
-    phone = "";
-  }
+Package("org.quickcorp.custom.models", [
+  ContactVO
 ]);
