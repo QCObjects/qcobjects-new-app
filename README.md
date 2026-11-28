@@ -279,6 +279,18 @@ docker run -p 8080:8080 -p 8443:8443 --name qcobjects-newapp -d qcobjects/qcobje
 
 Then go to [https://127.0.0.1:8443/](https://127.0.0.1:8443/)
 
+# Run the app sandboxed with Docker
+
+To run the QCObjects app sandboxed in a disposable Alpine container (useful for testing the HTTP/2 static file dispatch fix from QCObjects CLI v2.7.12):
+
+```shell
+docker run -it --rm -p 8080:8080 -p 8443:8443 --name test-qcobjects alpine:latest sh -c "apk add --no-cache nodejs npm openssl && npx -y create-qcobjects myapp && cd myapp && DOMAIN=localhost DEVMODE=debug npm start"
+```
+
+Then open [https://localhost:8443/](https://localhost:8443/) in your browser.
+
+The container is removed automatically when stopped (`--rm`), so no cleanup is required.
+
 # Configuration Instructions
 
 To properly configure the application, please refer to the [`CONFIG.md`](CONFIG.md) file for detailed information on each configuration field. Follow these steps:
