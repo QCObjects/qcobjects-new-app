@@ -72,7 +72,7 @@ export class GitHubService extends JSONService {
    *
    * @type {{ "Content-Type": string; }}
    */
-  headers = { "Content-Type": "application/json" };
+  headers = { "Content-Type": "application/json", "charset": "utf-8" };
 
   /**
    * URL for the service call
@@ -89,6 +89,13 @@ export class GitHubService extends JSONService {
    * @type {boolean}
    */
   withCredentials = false;
+
+  constructor() {
+    super();
+    // Remove charset header to avoid CORS preflight issues with external APIs
+    // (charset is not a CORS-safelisted request header)
+    delete this.headers.charset;
+  }
 
   /**
    * It is called once the service call is done
@@ -121,9 +128,14 @@ export class GitHubTagService extends JSONService {
   external = true;
   cached = false;
   method = "GET";
-  headers = { "Content-Type": "application/json" };
+  headers = { "Content-Type": "application/json", "charset": "utf-8" };
   url = "https://api.github.com/search/repositories?q=qcobjects";
   withCredentials = false;
+
+  constructor() {
+    super();
+    delete this.headers.charset;
+  }
 
   done({ request, service }: StandardResponse) {
     logger.debug(String(request));
@@ -151,9 +163,14 @@ export class QCObjectsVersionService extends Service {
   external = true;
   cached = false;
   method = "GET";
-  headers = { "Content-Type": "application/json" };
+  headers = { "Content-Type": "application/json", "charset": "utf-8" };
   url = "https://api.github.com/repos/QuickCorp/QCObjects/tags";
   withCredentials = false;
+
+  constructor() {
+    super();
+    delete this.headers.charset;
+  }
 
   done({ service }: StandardResponse) {
     const latest = JSON.parse(service.template as string)[0];
@@ -168,9 +185,14 @@ export class QCObjectsStarsForksService extends Service {
   external = true;
   cached = false;
   method = "GET";
-  headers = { "Content-Type": "application/json" };
+  headers = { "Content-Type": "application/json", "charset": "utf-8" };
   url = "https://api.github.com/repos/QuickCorp/QCObjects";
   withCredentials = false;
+
+  constructor() {
+    super();
+    delete this.headers.charset;
+  }
 
   done({ service }: StandardResponse) {
     const repo:Project = (JSON.parse(service.template as string) as Project);
