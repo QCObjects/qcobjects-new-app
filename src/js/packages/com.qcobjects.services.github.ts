@@ -33,6 +33,7 @@ type ItemProject = {
 };
 type ItemsProject = Array<ItemProject>;
 
+Package("com.qcobjects.services.github", [
   class GitHubService extends JSONService {
     /**
      * Name of the service
@@ -114,7 +115,7 @@ type ItemsProject = Array<ItemProject>;
       });
       return super.done({ request, service });
     }
-  }
+  },
 
   class GitHubTagService extends JSONService {
     name = "myservice";
@@ -144,7 +145,7 @@ type ItemsProject = Array<ItemProject>;
       });
       return super.done({ request, service });
     }
-  }
+  },
 
   class QCObjectsVersionService extends Service {
     name = "qcobjects_version_service";
@@ -162,7 +163,7 @@ type ItemsProject = Array<ItemProject>;
       };
     }
 
-  }
+  },
 
   class QCObjectsStarsForksService extends Service {
     name = "qcobjects_stars_forks_service";
@@ -184,10 +185,4 @@ type ItemsProject = Array<ItemProject>;
     }
 
   }
-
-Package("com.qcobjects.services.github", [
-  GitHubService,
-  GitHubTagService,
-  QCObjectsVersionService,
-  QCObjectsStarsForksService
 ]);
