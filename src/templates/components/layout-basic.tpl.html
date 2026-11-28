@@ -2,7 +2,6 @@
   /*
   * Main Layout Styles
   */
-  @import url('/qcobjects-sdk/css/basic-layout.css');
   @import url('css/index.css');
   $layout(landscape,css/desktop/index.css)
   $layout(portrait,css/mobile/index.css)
@@ -10,6 +9,8 @@
   /* uncomment the next line to apply a theme */
   /* @import url('css/theme/cyan/style.css'); */
 </style>
+
+<quick-component name="basic-layout" componentClass="BasicLayout" shadowed="false"></quick-component>
 
 <header>
   <quick-component name="header" shadowed="true" controllerClass="HeaderController" effectClass="MainTransitionEffect">
