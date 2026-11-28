@@ -100,7 +100,6 @@
     "jasmine": "^3.99.0",
     "lighthouse": "^12.1.0",
     "qcobjects-cli": ">=2.7.2 <3.0.0",
-    "@qcobjects/qcobjects-service-github": "^1.0.5",
     "typescript": "^5.7.2"
   },
   "dependencies": {

@@ -1,5 +1,4 @@
 import { CONFIG, Component } from "qcobjects";
-import { GitHubService, GitHubTagService, QCObjectsVersionService, QCObjectsStarsForksService } from "@qcobjects/qcobjects-service-github";
 /*
 * The next values are the default settings
 * You can change any value in runtime by using CONFIG.set
