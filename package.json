@@ -64,7 +64,7 @@
     "publish:ios": "qcobjects publish ios",
     "publish:android": "qcobjects publish android",
     "publish:electron": "qcobjects publish electron",
-    "publish:esbuild": "npx esbuild build/js/*.js build/js/**/*.js --bundle --outdir=public/js --keep-names --minify --global-name=global --sourcemap --format=iife --target=es2021 --external:fs --external:path --external:os --external:util --external:events --external:stream --external:http --external:https --external:crypto --external:zlib --external:buffer --external:url --external:querystring --external:child_process --external:cluster --external:dgram --external:dns --external:net --external:readline --external:repl --external:tls --external:tty --external:vm --external:worker_threads --external:process --external:node:* --external:types",
+    "publish:esbuild": "npx esbuild build/js/*.js build/js/**/*.js --bundle --outdir=public/js --keep-names --minify --global-name=global --sourcemap --format=iife --target=es2021 --external:fs --external:path --external:os --external:util --external:events --external:stream --external:http --external:https --external:crypto --external:zlib --external:buffer --external:url --external:querystring --external:child_process --external:cluster --external:dgram --external:dns --external:net --external:readline --external:repl --external:tls --external:tty --external:vm --external:worker_threads --external:process --external:node:* --external:@qcobjects/qcobjects-service-github --external:@qcobjects/*",
     "publish:parcel": "npx parcel build",
     "publish:web": "npm run build:static && npm run build:ts && npm run publish:static && npm run publish:esbuild && npm run generate-sw",
     "publish:docker": "docker push qcobjects/qcobjects-newapp:latest",
