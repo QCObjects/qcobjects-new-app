@@ -150,8 +150,6 @@ self.addEventListener("install", e => {
 	"js/init.ts",
 	"js/packages/com.qcobjects.installer.d.ts",
 	"js/packages/com.qcobjects.installer.ts",
-	"js/packages/com.qcobjects.services.github.d.ts",
-	"js/packages/com.qcobjects.services.github.ts",
 	"js/packages/org.quickcorp.custom.components.d.ts",
 	"js/packages/org.quickcorp.custom.components.ts",
 	"js/packages/org.quickcorp.custom.controllers.d.ts",
