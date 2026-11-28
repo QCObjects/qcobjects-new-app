@@ -73,7 +73,7 @@ Package("com.qcobjects.services.github", [
      *
      * @type {{ "Content-Type": string; }}
      */
-    headers = { "Content-Type": "application/json", "charset": "utf-8" };
+    headers = { "Content-Type": "application/json" };
 
     /**
      * URL for the service call
@@ -122,7 +122,7 @@ Package("com.qcobjects.services.github", [
     external = true;
     cached = false;
     method = "GET";
-    headers = { "Content-Type": "application/json", "charset": "utf-8" };
+    headers = { "Content-Type": "application/json" };
     url = "https://api.github.com/search/repositories?q=qcobjects";
     withCredentials = false;
 
@@ -152,7 +152,7 @@ Package("com.qcobjects.services.github", [
     external = true;
     cached = false;
     method = "GET";
-    headers = { "Content-Type": "application/json", "charset": "utf-8" };
+    headers = { "Content-Type": "application/json" };
     url = "https://api.github.com/repos/QuickCorp/QCObjects/tags";
     withCredentials = false;
 
@@ -170,7 +170,7 @@ Package("com.qcobjects.services.github", [
     external = true;
     cached = false;
     method = "GET";
-    headers = { "Content-Type": "application/json", "charset": "utf-8" };
+    headers = { "Content-Type": "application/json" };
     url = "https://api.github.com/repos/QuickCorp/QCObjects";
     withCredentials = false;
 
