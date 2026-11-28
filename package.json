@@ -103,6 +103,7 @@
     "typescript": "^5.7.2"
   },
   "dependencies": {
+    "@qcobjects/qcobjects-service-github": "^1.0.6",
     "grunt": "^1.4.1",
     "grunt-contrib-jasmine": "^4.0.0",
     "npm-watch": "^0.11.0",
