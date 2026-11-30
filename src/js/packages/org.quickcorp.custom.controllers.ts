@@ -3,7 +3,7 @@
 /* eslint-disable no-unused-vars */
 "use strict";
 
-import { Package, Controller, logger, _DOMCreateElement, set,
+import { Package, Controller, logger, _DOMCreateElement,
                 type Effect, New, ClassFactory, type IQCObjectsElement,
                 type IQCObjectsShadowedElement, type Component, type TControllerParams } from "qcobjects";
 import { Fade } from "qcobjects-sdk";
@@ -45,7 +45,7 @@ export class SideNavController extends Controller {
     } else {
       this.componentRoot = this.component.body;
     }
-    set("sideNavController", this);
+    globalThis.sideNavController = this;
     this.effect = new Fade({
       duration: 300
     });
