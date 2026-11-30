@@ -1,5 +1,14 @@
 # Changelog
 
+## v2.5.26-ts
+
+	- deps: qcobjects-cli >=2.7.2 -> >=2.7.19
+	- sideNavController is now published on globalThis instead of the framework's
+	  global context, and the .tpl.html templates call globalThis.sideNavController,
+	  as globalThis is the standard way to reach the global object in browsers
+	- version: 2.5.25-ts -> 2.5.26-ts
+
+
 ## v2.5.9-ts
 
 	- deps: qcobjects/qcobjects-sdk/qcobjects-cli -> >=2.7.0 (aligned 2.7.0 framework line; detached _top, global.get/set deprecated)

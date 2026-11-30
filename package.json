@@ -1,6 +1,6 @@
 {
   "name": "qcobjectsnewapp",
-  "version": "2.5.25-ts",
+  "version": "2.5.26-ts",
   "description": "App template for New App in QCObjects",
   "targets": {
     "default": {
@@ -99,7 +99,7 @@
     "husky": "^8.0.3",
     "jasmine": "^3.99.0",
     "lighthouse": "^12.1.0",
-    "qcobjects-cli": ">=2.7.2 <3.0.0",
+    "qcobjects-cli": ">=2.7.19 <3.0.0",
     "typescript": "^5.7.2"
   },
   "dependencies": {
