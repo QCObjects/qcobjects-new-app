@@ -1,5 +1,13 @@
 # Changelog
 
+## v2.5.27-ts
+
+	- build: delegate build and publish:web to qcobjects build:pwa from
+	  qcobjects-cli 2.8.0, centralizing tests, TypeScript, static assets,
+	  CSS/JS bundles, and service-worker generation
+	- deps: qcobjects-cli >=2.7.19 -> >=2.8.0
+	- version: 2.5.26-ts -> 2.5.27-ts
+
 ## v2.5.26-ts
 
 	- deps: qcobjects-cli >=2.7.2 -> >=2.7.19
