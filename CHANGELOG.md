@@ -1,5 +1,12 @@
 # Changelog
 
+## v2.5.29-ts
+
+	- release: require qcobjects-cli >=2.9.2 so release metadata waits for
+	  registry propagation with bounded ten-minute retries before validating
+	  the exact package and provenance commit
+	- version: 2.5.28-ts -> 2.5.29-ts
+
 ## v2.5.28-ts
 
 	- release: delegate GitHub Release metadata synchronization to
