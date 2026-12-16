@@ -1,5 +1,12 @@
 # Changelog
 
+## v2.5.28-ts
+
+	- release: delegate GitHub Release metadata synchronization to
+	  qcobjects-cli >=2.9.1, including post-publish provenance validation
+	  and manual backfill without republication
+	- version: 2.5.27-ts -> 2.5.28-ts
+
 ## v2.5.27-ts
 
 	- build: delegate build and publish:web to qcobjects build:pwa from
