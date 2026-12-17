@@ -10,7 +10,7 @@ This is a demo of a QCObjects based front-end Progressive Web App
 # Deploy to Netlify
 
 [![Deploy on Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/QuickCorp/qcobjects-new-app)
-[![FOSSA Status](https://app.fossa.com/api/projects/git%2Bgithub.com%2FQCObjects%2Fqcobjects-new-app.svg?type=shield)](https://app.fossa.com/projects/git%2Bgithub.com%2FQCObjects%2Fqcobjects-new-app?ref=badge_shield)
+[![FOSSA Status](https://app.fossa.com/api/projects/git%2Bgithub.com%2FQCObjects%2Fqcobjects-new-app.svg?type=shield&issueType=license)](https://app.fossa.com/projects/git%2Bgithub.com%2FQCObjects%2Fqcobjects-new-app?ref=badge_shield&issueType=license)
 
 
 # Open Live Demo
@@ -321,8 +321,5 @@ To properly configure the application, please refer to the [`CONFIG.md`](CONFIG.
 3. **Update the settings**: Modify the fields in the configuration file as per your requirements, using the guidance provided in [`CONFIG.md`](CONFIG.md).
 4. **Save your changes**: Ensure that all changes are saved before running the application.
 
-
-
-
 ## License
-[![FOSSA Status](https://app.fossa.com/api/projects/git%2Bgithub.com%2FQCObjects%2Fqcobjects-new-app.svg?type=large)](https://app.fossa.com/projects/git%2Bgithub.com%2FQCObjects%2Fqcobjects-new-app?ref=badge_large)
+[![FOSSA Status](https://app.fossa.com/api/projects/git%2Bgithub.com%2FQCObjects%2Fqcobjects-new-app.svg?type=large&issueType=license)](https://app.fossa.com/projects/git%2Bgithub.com%2FQCObjects%2Fqcobjects-new-app?ref=badge_large&issueType=license)
