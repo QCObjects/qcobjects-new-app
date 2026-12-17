@@ -123,7 +123,27 @@ The "coverage" script generates a code coverage report using the "nyc" library. 
 npm run coverage
 ```
 
-# Setup ENV Variables
+# Optional Admin module
+
+The default template does not install the Admin module or its SQLite driver.
+When the Admin service is unavailable, the template's Admin links are hidden
+automatically; no Admin environment variables are required.
+
+To opt in, install the Admin packages explicitly and review the licenses and
+native build requirements of the versions you select:
+
+```shell
+npm install qcobjects-admin qcobjects-admin-lib-db-sqlite3
+```
+
+At the FOSSA review on 2026-12-17, `qcobjects-admin@1.0.1` and
+`qcobjects-admin-lib-db-sqlite3@0.0.25` declared `LGPL-3.0-or-later`. They were
+removed from the default dependency set so those obligations are an explicit
+opt-in decision, not an unnoticed part of scaffolding. The SQLite driver can
+also require a native build toolchain on platforms without a prebuilt binary.
+
+After installing and reviewing the optional packages, configure the Admin
+service in your dynamic (non-static) application:
 
 ```sh
 # Env file .env
@@ -131,7 +151,7 @@ export ENGINE_NAME=sqlite3
 export DATABASE_NAME=admin.db
 # Example: admin
 export DEFAULT_USER=admin
-# Example: admin123
+# Example: admin123
 export DEFAULT_PASSWORD=admin123
 export MICROSOFT_API_KEY=<Get the key from Azure Platform>
 export GOOGLE_API_KEY=<Get the key from GCP>
