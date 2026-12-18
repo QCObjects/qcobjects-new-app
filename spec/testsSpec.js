@@ -66,4 +66,12 @@ describe("QCObjects Main Test", function () {
     expect(packageLock.packages["node_modules/qcobjects-admin-lib-db-sqlite3"]).toBeUndefined();
     expect(packageLock.packages["node_modules/sqlite3"]).toBeUndefined();
   });
+
+  it("keeps Lighthouse and its audit-only dependencies on demand", function () {
+    expect(packageConfig.devDependencies.lighthouse).toBeUndefined();
+    expect(packageConfig.scripts.lighthouse).toContain("npx --yes lighthouse@12.8.2");
+    expect(packageLock.packages["node_modules/lighthouse"]).toBeUndefined();
+    expect(packageLock.packages["node_modules/parse-cache-control"]).toBeUndefined();
+    expect(packageLock.packages["node_modules/import-in-the-middle"]).toBeUndefined();
+  });
 });

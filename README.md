@@ -158,6 +158,19 @@ export MICROSOFT_API_KEY=<Get the key from Azure Platform>
 export GOOGLE_API_KEY=<Get the key from GCP>
 ```
 
+# On-demand Lighthouse audit
+
+Lighthouse is not installed by default. With the app running in another shell,
+start the audit with:
+
+```shell
+npm run lighthouse
+```
+
+The script uses `npx --yes lighthouse@12.8.2`, so npm downloads that pinned
+Lighthouse version and its dependencies only when the audit is requested. The
+existing report settings still write `lighthouse/lighthouse-report.html`.
+
 # Run start
 
 The "start" script runs the "createcert" and "serve" scripts. This is useful for quickly launching the app and getting started with development.
