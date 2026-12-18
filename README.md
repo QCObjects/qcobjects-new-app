@@ -10,6 +10,7 @@ This is a demo of a QCObjects based front-end Progressive Web App
 # Deploy to Netlify
 
 [![Deploy on Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/QuickCorp/qcobjects-new-app)
+[![FOSSA Status](https://app.fossa.com/api/projects/git%2Bgithub.com%2FQCObjects%2Fqcobjects-new-app.svg?type=shield&issueType=license)](https://app.fossa.com/projects/git%2Bgithub.com%2FQCObjects%2Fqcobjects-new-app?ref=badge_shield&issueType=license)
 
 
 # Open Live Demo
@@ -123,7 +124,27 @@ The "coverage" script generates a code coverage report using the "nyc" library. 
 npm run coverage
 ```
 
-# Setup ENV Variables
+# Optional Admin module
+
+The default template does not install the Admin module or its SQLite driver.
+When the Admin service is unavailable, the template's Admin links are hidden
+automatically; no Admin environment variables are required.
+
+To opt in, install the Admin packages explicitly and review the licenses and
+native build requirements of the versions you select:
+
+```shell
+npm install qcobjects-admin qcobjects-admin-lib-db-sqlite3
+```
+
+At the FOSSA review on 2026-12-17, `qcobjects-admin@1.0.1` and
+`qcobjects-admin-lib-db-sqlite3@0.0.25` declared `LGPL-3.0-or-later`. They were
+removed from the default dependency set so those obligations are an explicit
+opt-in decision, not an unnoticed part of scaffolding. The SQLite driver can
+also require a native build toolchain on platforms without a prebuilt binary.
+
+After installing and reviewing the optional packages, configure the Admin
+service in your dynamic (non-static) application:
 
 ```sh
 # Env file .env
@@ -131,11 +152,24 @@ export ENGINE_NAME=sqlite3
 export DATABASE_NAME=admin.db
 # Example: admin
 export DEFAULT_USER=admin
-# Example: admin123
+# Example: admin123
 export DEFAULT_PASSWORD=admin123
 export MICROSOFT_API_KEY=<Get the key from Azure Platform>
 export GOOGLE_API_KEY=<Get the key from GCP>
 ```
+
+# On-demand Lighthouse audit
+
+Lighthouse is not installed by default. With the app running in another shell,
+start the audit with:
+
+```shell
+npm run lighthouse
+```
+
+The script uses `npx --yes lighthouse@12.8.2`, so npm downloads that pinned
+Lighthouse version and its dependencies only when the audit is requested. The
+existing report settings still write `lighthouse/lighthouse-report.html`.
 
 # Run start
 
@@ -300,4 +334,5 @@ To properly configure the application, please refer to the [`CONFIG.md`](CONFIG.
 3. **Update the settings**: Modify the fields in the configuration file as per your requirements, using the guidance provided in [`CONFIG.md`](CONFIG.md).
 4. **Save your changes**: Ensure that all changes are saved before running the application.
 
-
+## License
+[![FOSSA Status](https://app.fossa.com/api/projects/git%2Bgithub.com%2FQCObjects%2Fqcobjects-new-app.svg?type=large&issueType=license)](https://app.fossa.com/projects/git%2Bgithub.com%2FQCObjects%2Fqcobjects-new-app?ref=badge_large&issueType=license)

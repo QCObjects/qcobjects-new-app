@@ -11,6 +11,8 @@ const {
   global
 } = require("qcobjects");
 const { NotificationComponent } = require("qcobjects-sdk");
+const packageConfig = require("../package.json");
+const packageLock = require("../package-lock.json");
 
 describe("QCObjects Main Test", function () {
   it("Class Declaration Test Spec", function () {
@@ -52,5 +54,24 @@ describe("QCObjects Main Test", function () {
     expect(typeof require("qcobjects-sdk")).toEqual("object");
     expect(typeof NotificationComponent).toEqual("function");
     logger.debug("Existence of QCObjects SDK... OK");
+  });
+
+  it("keeps the optional Admin and SQLite dependency chain out of the default template", function () {
+    expect(packageConfig.dependencies["qcobjects-admin"]).toBeUndefined();
+    expect(packageConfig.dependencies["qcobjects-admin-lib-db-sqlite3"]).toBeUndefined();
+    expect(packageConfig.overrides?.["qcobjects-admin-lib-db-sqlite3"]).toBeUndefined();
+    expect(packageLock.packages[""].dependencies["qcobjects-admin"]).toBeUndefined();
+    expect(packageLock.packages[""].overrides?.["qcobjects-admin-lib-db-sqlite3"]).toBeUndefined();
+    expect(packageLock.packages["node_modules/qcobjects-admin"]).toBeUndefined();
+    expect(packageLock.packages["node_modules/qcobjects-admin-lib-db-sqlite3"]).toBeUndefined();
+    expect(packageLock.packages["node_modules/sqlite3"]).toBeUndefined();
+  });
+
+  it("keeps Lighthouse and its audit-only dependencies on demand", function () {
+    expect(packageConfig.devDependencies.lighthouse).toBeUndefined();
+    expect(packageConfig.scripts.lighthouse).toContain("npx --yes lighthouse@12.8.2");
+    expect(packageLock.packages["node_modules/lighthouse"]).toBeUndefined();
+    expect(packageLock.packages["node_modules/parse-cache-control"]).toBeUndefined();
+    expect(packageLock.packages["node_modules/import-in-the-middle"]).toBeUndefined();
   });
 });
