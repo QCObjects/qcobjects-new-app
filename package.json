@@ -1,6 +1,6 @@
 {
   "name": "qcobjectsnewapp",
-  "version": "2.5.29-ts",
+  "version": "2.5.30-ts",
   "description": "App template for New App in QCObjects",
   "targets": {
     "default": {

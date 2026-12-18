@@ -1,5 +1,16 @@
 # Changelog
 
+## v2.5.30-ts
+
+	- Make Admin an explicit opt-in and remove the default Admin/SQLite
+	  LGPL dependency chain, with license and native-build requirements
+	  documented for users who enable it
+	- Run Lighthouse audits on demand through npx --yes lighthouse@12.8.2,
+	  removing its default dependency chain and remaining unknown-license
+	  findings from the FOSSA scan
+	- Add license-specific FOSSA badges and dependency-contract regressions
+	- version: 2.5.29-ts -> 2.5.30-ts
+
 ## v2.5.29-ts
 
 	- release: require qcobjects-cli >=2.9.2 so release metadata waits for
